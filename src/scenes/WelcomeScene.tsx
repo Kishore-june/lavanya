@@ -33,7 +33,7 @@ export default function WelcomeScene() {
         <p className="font-semibold">It's made just for you! ✨</p>
       </motion.div>
       <motion.button whileTap={{ scale: 0.94 }} whileHover={{ scale: 1.04 }} onClick={() => { tap(); go(1) }}
-        className="mt-3 rounded-full px-7 h-13 py-3 text-lg font-semibold text-[#1b1740] bg-[#ffd166] shadow-[0_0_30px_#ffd16688]">Okay, Let's Begin ✨</motion.button>
+        className="mt-3 rounded-full px-7 py-3 text-lg font-semibold text-[#1b1740] bg-[#ffd166] shadow-[0_0_30px_#ffd16688]">Okay, Let's Begin ✨</motion.button>
     </div>
   )
 }

@@ -74,14 +74,14 @@ export default function FinalScene({ onJump }: SceneProps) {
       <AnimatePresence mode="wait">
         {!s.opened ? (
           <motion.div key="gift" exit={{ opacity: 0, scale: 1.4 }} transition={{ duration: 0.4 }} className="h-full flex flex-col items-center justify-center gap-4">
-            <motion.button onClick={open} aria-label="Open the gift" animate={{ rotate: [0, -6, 6, -4, 0], y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} className="text-[110px] leading-none">🎁</motion.button>
+            <motion.button onClick={open} aria-label="Open the gift" animate={{ rotate: [0, -6, 6, -4, 0], y: [0, -8, 0] }} transition={{ repeat: Infinity, duration: 2.4 }} className="text-[88px] leading-none">🎁</motion.button>
             <p className="font-hand text-2xl">One last thing. Tap the gift.</p>
           </motion.div>
         ) : !sky ? (
           <motion.div key="msg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.5 }} className="h-full scene-scroll flex flex-col items-center justify-center gap-3 px-8 pt-16 max-w-md mx-auto">
             {MSG.slice(0, n).map((t, i) => <motion.p key={i} initial={instant ? false : { opacity: 0, y: 14 }} animate={{ opacity: i === MSG.length - 1 ? 1 : 0.85, y: 0 }} className={i === MSG.length - 1 ? 'font-hand text-4xl text-[#ffd166]' : 'text-lg'}>{t}</motion.p>)}
-            {n < MSG.length ? <button onClick={() => setN(MSG.length)} className="text-xs text-white/60 underline mt-3 h-11">show all</button>
-              : <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} onClick={launch} className="mt-3 rounded-full bg-[#ffd166] text-[#1b1740] font-semibold px-6 h-12">Follow the star ✨</motion.button>}
+            {n < MSG.length ? <button onClick={() => setN(MSG.length)} className="text-xs text-white/60 underline mt-3 h-[44px]">show all</button>
+              : <motion.button initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }} onClick={launch} className="mt-3 rounded-full bg-[#ffd166] text-[#1b1740] font-semibold px-6 h-[46px]">Follow the star ✨</motion.button>}
           </motion.div>
         ) : (
           <motion.div key="sky" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.6 }} className="relative h-full">
@@ -92,10 +92,10 @@ export default function FinalScene({ onJump }: SceneProps) {
             </svg>
             {BEADS.map((k, i) => <motion.div key={i} className="absolute" style={{ left: g.pts[k][0], top: g.pts[k][1], x: '-50%', y: '-50%' }} initial={instant ? false : { opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: g.times[k + 1] * D, type: 'spring', stiffness: 140, damping: 12 }}><LittleStar mode="plain" size={13} /></motion.div>)}
-            <div className="absolute left-0 right-0 flex justify-center" style={{ top: g.oy + g.size * 0.36 }}><LavanyaName size={Math.min(40, g.size * 0.115)} /></div>
+            <div className="absolute left-0 right-0 flex justify-center" style={{ top: g.oy + g.size * 0.36 }}><LavanyaName size={Math.min(34, g.size * 0.105)} /></div>
             <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-3 px-8" style={{ top: g.heartTop + 12 }}>
               <motion.div initial={instant ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: D * 0.9, duration: 1.2 }} className="font-hand text-2xl space-y-1.5"><p>Some little things are worth remembering.</p><p>Just like some people are worth appreciating.</p></motion.div>
-              <motion.button initial={instant ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: D + 0.4 }} onClick={() => { tap(); reset(); onJump(0) }} className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-5 h-11"><RotateCcw size={16} />Replay</motion.button>
+              <motion.button initial={instant ? false : { opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: D + 0.4 }} onClick={() => { tap(); reset(); onJump(0) }} className="inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 px-5 h-[44px]"><RotateCcw size={16} />Replay</motion.button>
             </div>
           </motion.div>
         )}

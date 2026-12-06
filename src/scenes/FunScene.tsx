@@ -27,7 +27,7 @@ export default function FunScene() {
   // the flow keeps moving: a fresh mood pick leads to the quiz, a finished quiz leads to the hidden gift (button, or after a short pause)
   useEffect(() => { if (!autoM || tab !== 0) return; const t = setTimeout(() => { setTab(1); setAutoM(false) }, 3500); return () => clearTimeout(t) }, [autoM, tab, s.mood])
   useEffect(() => { if (!autoQ || tab !== 1) return; const t = setTimeout(() => { setTab(2); setAutoQ(false) }, 3500); return () => clearTimeout(t) }, [autoQ, tab])
-  const nextBtn = 'rounded-full bg-[#1b1740] text-white px-5 h-11 font-semibold animate-pulse'
+  const nextBtn = 'rounded-full bg-[#1b1740] text-white px-5 h-[44px] font-semibold animate-pulse'
   const q = s.quiz, qDone = q.i >= QUIZ.length
   const pick = (k: number) => {
     if (q.picked !== null) return
@@ -42,7 +42,7 @@ export default function FunScene() {
   return (
     <div className="h-full scene-scroll px-4 pt-safe flex flex-col items-center gap-3 text-[#1b1740]">
       <div className="flex gap-1 rounded-full bg-white/40 p-1" role="tablist">
-        {TABS.map((t, i) => <button key={t} role="tab" aria-selected={tab === i} onClick={() => { tap(); setTab(i) }} className="relative px-3 h-10 rounded-full text-sm font-semibold">
+        {TABS.map((t, i) => <button key={t} role="tab" aria-selected={tab === i} onClick={() => { tap(); setTab(i) }} className="relative px-3 h-[40px] rounded-full text-sm font-semibold">
           {tab === i && <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-white shadow" transition={{ type: 'spring', stiffness: 300, damping: 28 }} />}<span className="relative">{t}</span></button>)}
       </div>
       <p className="text-sm font-medium flex items-center gap-1"><LittleStar mode="collect" size={18} />{[s.mood && 1, qDone && 1, s.found && 1].filter(Boolean).length}/3 stars collected</p>
@@ -50,17 +50,17 @@ export default function FunScene() {
         <motion.section key={tab} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} transition={{ duration: 0.22 }} className="w-full max-w-sm bg-white/60 rounded-3xl p-4 space-y-3 text-center">
           {tab === 0 && <>
             <h3 className="text-xl font-bold">Choose your mood</h3>
-            <div className="flex flex-wrap justify-center gap-2">{Object.keys(MOODS).map((m) => <motion.button key={m} whileTap={{ scale: 0.92 }} onClick={() => { tap(); set({ mood: m }); setAutoM(true) }} className={`px-4 h-11 rounded-full font-semibold ${s.mood === m ? 'bg-[#ff7eb6] text-white' : 'bg-white'}`}>{m}</motion.button>)}</div>
+            <div className="flex flex-wrap justify-center gap-2">{Object.keys(MOODS).map((m) => <motion.button key={m} whileTap={{ scale: 0.92 }} onClick={() => { tap(); set({ mood: m }); setAutoM(true) }} className={`px-4 h-[44px] rounded-full font-semibold ${s.mood === m ? 'bg-[#ff7eb6] text-white' : 'bg-white'}`}>{m}</motion.button>)}</div>
             <AnimatePresence mode="wait">{s.mood && <motion.p key={s.mood} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} className="font-hand text-2xl">{MOODS[s.mood]}</motion.p>}</AnimatePresence>
             {s.mood && <button className={nextBtn} onClick={() => { tap(); setAutoM(false); setTab(1) }}>Next: Quiz ➜</button>}</>}
           {tab === 1 && (qDone ? <><h3 className="text-xl font-bold">Quiz complete! 🎉</h3><p>You got {q.score} out of {QUIZ.length}. Birthday expert confirmed.</p>
             <div className="flex flex-wrap justify-center gap-2"><button className={nextBtn} onClick={() => { tap(); setAutoQ(false); setTab(2) }}>Next: Hidden gift ➜</button>
-              <button className="rounded-full bg-white px-4 h-11 font-semibold" onClick={() => { setAutoQ(false); set({ quiz: { i: 0, score: 0, picked: null } }) }}>Play again</button></div></> : <>
+              <button className="rounded-full bg-white px-4 h-[44px] font-semibold" onClick={() => { setAutoQ(false); set({ quiz: { i: 0, score: 0, picked: null } }) }}>Play again</button></div></> : <>
             <div className="h-1.5 rounded-full bg-white/60 overflow-hidden"><motion.div className="h-full bg-[#7ee0c3] origin-left" animate={{ scaleX: q.i / QUIZ.length }} initial={false} /></div>
             <p className="text-xs">Question {q.i + 1} of {QUIZ.length}</p><h3 className="text-lg font-bold">{QUIZ[q.i].q}</h3>
             {QUIZ[q.i].a.map((a, k) => { const done = q.picked !== null; const good = done && k === QUIZ[q.i].c; const bad = done && k === q.picked && !good
-              return <motion.button key={a} animate={bad ? { x: [0, -8, 8, -4, 0] } : good ? { scale: [1, 1.06, 1] } : {}} onClick={() => pick(k)} className={`w-full h-12 rounded-2xl font-semibold ${good ? 'bg-[#7ee0c3]' : bad ? 'bg-[#ff9f9f]' : 'bg-white'}`}>{a}</motion.button> })}
-            {q.picked !== null && <button className="rounded-full bg-[#1b1740] text-white px-5 h-10" onClick={next}>{q.i + 1 === QUIZ.length ? 'Finish' : 'Next'}</button>}</>)}
+              return <motion.button key={a} animate={bad ? { x: [0, -8, 8, -4, 0] } : good ? { scale: [1, 1.06, 1] } : {}} onClick={() => pick(k)} className={`w-full h-[46px] rounded-2xl font-semibold ${good ? 'bg-[#7ee0c3]' : bad ? 'bg-[#ff9f9f]' : 'bg-white'}`}>{a}</motion.button> })}
+            {q.picked !== null && <button className="rounded-full bg-[#1b1740] text-white px-5 h-[40px]" onClick={next}>{q.i + 1 === QUIZ.length ? 'Finish' : 'Next'}</button>}</>)}
           {tab === 2 && <>
             <h3 className="text-xl font-bold">Find the hidden gift</h3><p className="text-sm">One of these is hiding something. Tap to look.</p>
             <div className="flex justify-center gap-2 flex-wrap">{OBJ.map((o, i) => { const t = s.tried.includes(i), hit = s.found && i === s.giftObj

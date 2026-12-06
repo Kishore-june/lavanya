@@ -17,7 +17,7 @@ export default function NamePoemScene() {
   const done = lines >= 7
   return (
     <div className="h-full scene-scroll flex flex-col items-center justify-center text-center px-6 gap-4">
-      <div className="relative"><LavanyaName size={52} reveal={n} delay={0} />
+      <div className="relative"><LavanyaName size={44} reveal={n} delay={0} />
         <motion.div className="absolute -top-8" animate={{ left: `${Math.max(0, n - 1) * 14.3 + 2}%` }} initial={false} transition={{ type: 'spring', stiffness: 90, damping: 15 }}><LittleStar mode="glow" size={28} /></motion.div></div>
       <div className="space-y-1.5 max-w-sm min-h-[14rem]">
         {POEM.slice(0, lines).map((t, i) => (

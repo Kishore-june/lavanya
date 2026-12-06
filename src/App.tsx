@@ -9,7 +9,9 @@ export default function App() {
   const jump = useCallback((i: number) => setDir((o) => ({ index: i, d: i > o.index ? 1 : -1 })), [])
   return (
     <MotionConfig reducedMotion="user">
-      <StoreProvider go={go}><SceneManager index={dir.index} d={dir.d} onJump={jump} /></StoreProvider>
+      <div className="relative mx-auto h-full w-full max-w-[460px] overflow-hidden sm:shadow-[0_0_60px_#000a]">
+        <StoreProvider go={go}><SceneManager index={dir.index} d={dir.d} onJump={jump} /></StoreProvider>
+      </div>
     </MotionConfig>
   )
 }
