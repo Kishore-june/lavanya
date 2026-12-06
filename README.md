@@ -19,7 +19,7 @@ She picks date, time, activity, optional place and message, reviews, then taps *
 ## Deploy to GitHub Pages
 1. Create a repository and push this folder to `main`.
 2. Settings → Pages → Source: **GitHub Actions**.
-3. The *Deploy to GitHub Pages* workflow builds and publishes `https://<user>.github.io/<repo>/`.
+3. The *Deploy to GitHub Pages* workflow builds and publishes `[https://<user>.github.io/<repo>/](https://kishore-june.github.io/lavanya/)`.
 4. Test on your phone, then send her the link. After the birthday: Settings → Pages → unpublish, or delete the repo.
 
 **Privacy:** a public repository exposes every file, including her photos. Prefer a private repository (Pages on private repos needs a paid GitHub plan). The site is set to `noindex`, but anyone with the link can open it, so take it down afterwards. There are no secrets in this project.
